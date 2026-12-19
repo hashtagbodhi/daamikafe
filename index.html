@@ -11,7 +11,7 @@
 <style>
 /* Phone grid: 4 columns, 20px margins, 8-point spacing. Type scale 12/14/16/20/28/48; weights 300/400/500.
    Sections alternate white / light blue / deep blue, mostly white. Blue is for things you tap and for state. */
-:root{--ink:#262626;--tq:#4191EC;--tqd:#2C74CC;--lt:#DCEBFC;--serif:'Fraunces',Georgia,serif;--m:20px;--barH:102px;--sh:min(27svh,220px);color-scheme:light}
+:root{--ink:#262626;--tq:#5BB0F6;--tqd:#3389E3;--lt:#E2F1FD;--serif:'Fraunces',Georgia,serif;--m:20px;--barH:102px;--sh:min(27svh,220px);color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.35;-webkit-tap-highlight-color:transparent}
@@ -23,7 +23,7 @@ img{display:block;max-width:100%}
 
 /* colour themes */
 .white{--bg:#fff;--fg:var(--ink);--mute:#6b6b66;--hair:rgba(38,38,38,.09);--act:var(--tqd);--onact:#fff}
-.light{--bg:var(--lt);--fg:var(--ink);--mute:#4a5a6e;--hair:rgba(44,116,204,.16);--act:var(--tqd);--onact:#fff}
+.light{--bg:var(--lt);--fg:var(--ink);--mute:#4a5a6e;--hair:rgba(51,137,227,.16);--act:var(--tqd);--onact:#fff}
 .dark{--bg:var(--tqd);--fg:#fff;--mute:#fff;--hair:rgba(255,255,255,.2);--act:#fff;--onact:var(--tqd)}
 
 /* top bar (appears after the first screen) */
@@ -49,18 +49,18 @@ img{display:block;max-width:100%}
 .hero{position:relative;min-height:100svh;background:var(--tqd);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px var(--m) 120px}
 .ring{position:relative;width:300px;height:300px;border-radius:50%;display:flex;align-items:center;justify-content:center;animation:fade 1.4s ease both}
 .orbit{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.orbit circle{fill:none;stroke:#CFE3FB}
+.orbit circle{fill:none;stroke:#D6EBFD}
 .orbit .dash{stroke-width:1;opacity:.45;stroke-dasharray:2 6}
 .orbit .dash2{stroke-width:1;opacity:.25}
 .sat{position:absolute;inset:0;animation:spin 24s linear infinite}
-.sat i{position:absolute;left:50%;top:-4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#CFE3FB;box-shadow:0 0 12px rgba(207,227,251,.8)}
+.sat i{position:absolute;left:50%;top:-4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#D6EBFD;box-shadow:0 0 12px rgba(207,227,251,.8)}
 .sat.s2{display:none}
 .sat.s2 i{width:5px;height:5px;margin-left:-2.5px;top:15px;opacity:.7}
 .face{position:relative;display:block;width:230px;height:230px;border-radius:50%;cursor:pointer;transition:transform .2s}
 .face:active{transform:scale(.97)}
 .face img{width:100%;height:100%;border-radius:50%}
 .lid{position:absolute;background:#fff;border-radius:50%;opacity:0;animation:blink 5.2s infinite}
-.lid::after{content:"";position:absolute;left:-8%;right:-8%;top:52%;height:2.2px;border-radius:2px;background:#2C74CC;transform:translateY(-50%) rotate(var(--tilt,0deg))}
+.lid::after{content:"";position:absolute;left:-8%;right:-8%;top:52%;height:2.2px;border-radius:2px;background:#3389E3;transform:translateY(-50%) rotate(var(--tilt,0deg))}
 .lid.l{left:36.2%;top:40.4%;width:4.8%;height:4.4%}
 .lid.r{left:53.2%;top:39.6%;width:4.8%;height:5%}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -68,11 +68,11 @@ img{display:block;max-width:100%}
 @keyframes bob2{50%{transform:translateY(-6px)}}
 @keyframes blink{0%,92%,100%{opacity:0}93%,95.5%{opacity:1}96.5%{opacity:0}97.5%,98.5%{opacity:1}}
 .hero h1{margin:32px 0 0;font-weight:300;font-size:28px;letter-spacing:.02em;line-height:1.15;animation:fade 1.4s .3s ease both}
-.hero .place{margin:8px 0 0;font-style:italic;font-weight:300;font-size:16px;color:#CFE3FB;animation:fade 1.4s .45s ease both}
-.chip{display:inline-flex;gap:6px;margin-top:16px;border:1px solid rgba(207,227,251,.6);color:#CFE3FB;border-radius:999px;padding:3px 12px;font-size:14px}
+.hero .place{margin:8px 0 0;font-style:italic;font-weight:300;font-size:16px;color:#D6EBFD;animation:fade 1.4s .45s ease both}
+.chip{display:inline-flex;gap:6px;margin-top:16px;border:1px solid rgba(207,227,251,.6);color:#D6EBFD;border-radius:999px;padding:3px 12px;font-size:14px}
 .chip[hidden]{display:none}
 .cue{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:8px 16px}
-.cue span{width:1px;height:34px;background:#CFE3FB;transform-origin:top;animation:drip 2.4s ease-in-out infinite}
+.cue span{width:1px;height:34px;background:#D6EBFD;transform-origin:top;animation:drip 2.4s ease-in-out infinite}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 
@@ -94,6 +94,10 @@ img{display:block;max-width:100%}
 .ctl button{width:44px;height:41px;border-radius:50%;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center}
 .ctl span{min-width:20px;text-align:center;font-weight:500;font-size:16px;font-variant-numeric:tabular-nums}
 .ctl.has{width:108px;justify-content:space-between;background:var(--act);color:var(--onact)}
+.seg{display:flex;gap:8px;margin-top:8px}
+.seg button{height:32px;padding:0 10px;white-space:nowrap;border-radius:999px;border:1px solid var(--hair);font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;position:relative}
+.seg button::before{content:"";position:absolute;inset:-6px -2px}
+.seg button[aria-pressed="true"]{border-color:var(--act);background:var(--act);color:var(--onact)}
 .vm{flex:none;position:relative;top:1px;width:12px;height:12px;border:1.5px solid #1E8E3E;border-radius:2px;background:#fff}
 .vm::after{content:"";position:absolute;inset:2px;border-radius:50%;background:#1E8E3E}
 .vm.nv{border-color:#8B3A1A}.vm.nv::after{background:#8B3A1A}
@@ -116,13 +120,13 @@ img{display:block;max-width:100%}
 .foot{background:var(--tqd);color:#fff;padding:72px var(--m) 160px;display:flex;flex-direction:column;align-items:center;text-align:center}
 .foot .mini{width:64px;height:64px;border-radius:50%;box-shadow:0 0 0 8px rgba(207,227,251,.15)}
 .foot h2{margin:24px 0 0;font-weight:300;font-size:28px;line-height:1.2;letter-spacing:-.02em;max-width:320px}
-.foot h2 em{color:#CFE3FB;white-space:nowrap}
-.foot p{margin:12px 0 0;font-size:16px;font-style:italic;font-weight:300;color:#CFE3FB}
+.foot h2 em{color:#D6EBFD;white-space:nowrap}
+.foot p{margin:12px 0 0;font-size:16px;font-style:italic;font-weight:300;color:#D6EBFD}
 .ig{margin-top:32px;display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;background:#fff;color:var(--tqd);text-decoration:none;font-family:'Poppins',sans-serif;font-weight:600;font-size:16px;transition:transform .15s,box-shadow .2s}
 .ig:hover{box-shadow:0 0 0 6px rgba(207,227,251,.25)}
 .ig:active{transform:scale(.97)}
 .ig svg{width:20px;height:20px}
-.foot .small{margin-top:24px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#CFE3FB}
+.foot .small{margin-top:24px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#D6EBFD}
 
 /* order bar + sheet */
 .obar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;padding:0 16px calc(16px + env(safe-area-inset-bottom));pointer-events:none;transform:translateY(140%);transition:transform .3s cubic-bezier(.2,.9,.3,1)}
@@ -204,7 +208,7 @@ img{display:block;max-width:100%}
 
 <script>
 // ---- The cafe's WhatsApp number: country code, no + and no spaces. ----
-const CONFIG={whatsapp:'918800149989',cafe:'Daami Kafe'};
+const CONFIG={whatsapp:'919459054787',cafe:'Daami Kafe'};
 
 // Menu: Drinks 01-03, Kitchen 04-07. theme = white | light | dark.
 // mark = doodle beside the title; strip = doodles scattered after the menu [file, css, drift]; gi = small doodle per group.
@@ -213,33 +217,36 @@ const MENU=[
  mark:'moka',gi:['t_coffeecup','latte_glass','cup'],
  strip:[['bean1','left:6%;top:30px;width:30px;rotate:-20deg',.10],['bean3','left:22%;top:96px;width:24px;rotate:40deg',-.06],['grinder','left:38%;top:14px;width:118px;rotate:-6deg',.05],['bean5','right:10%;top:40px;width:26px;rotate:80deg',-.08],['bean1','right:4%;top:120px;width:20px;rotate:10deg',.12]],
  groups:[{name:'Classics',items:[['Espresso',80],['Americano',90],['Cappuccino',130],['Latte',120],['Cortado',140],['Mocha',140]]},
- {name:'Iced & flavoured',items:[['Ice Americano',140],['Ice Latte',150],['Cold Coffee',150],['Caramel Coffee',150],['Hazelnut Coffee',160],['Vanilla Coffee',140],['Tiramisu Coffee',160]]},
- {name:'Something special',items:[['Affogato',150],['Irish Coffee',160]]}]},
+ {name:'Iced',items:[['Ice Americano',140],['Ice Latte',150],['Cold Coffee',150]]},
+ {name:'Hot or iced',items:[{n:'Caramel Coffee',v:[['Hot',150],['Iced',180]]},{n:'Hazelnut Coffee',v:[['Hot',160],['Iced',190]]},{n:'Vanilla Coffee',v:[['Hot',150],['Iced',180]]},{n:'Tiramisu Coffee',v:[['Hot',160],['Iced',190]]},{n:'Irish Coffee',v:[['Hot',160],['Iced',190]]}]},
+ {name:'Something special',items:[['Affogato',150]]}]},
 {id:'tea',nav:'Chai & Tea',title:'Chai &amp; Tea',ds:'A cup for every mood',zone:'Drinks',no:'02',theme:'dark',alt:'A table with a teapot, chai glasses on a tray, iced tea, a tea cup and a bun',
  mark:'pour',strip:[['cup','left:4%;top:40px;width:130px;rotate:-6deg',.06],['latte_glass','right:12%;top:6px;width:96px;rotate:8deg',-.06],['bean3','left:52%;top:120px;width:22px;rotate:20deg',.1]],
  groups:[{name:'Chai',items:[['Chai',40],['Masala Chai',50],['Chai + Bun Maska',90]]},
- {name:'Tea',items:[['Black Tea',30],['Kahwa Tea',90],['Blue Pea Tea',70],['Blueberry Tea',70],['Pumpkin Spice',70],['G.L.H',70]]},
+ {name:'Tea',items:[['Black Tea',30],['Kahwa Tea',90],['Blue Pea Tea',70],['Blueberry Tea',70],['Pumpkin Spice',70],['Ginger Lemon Honey Tea',70]]},
  {name:'Cold & cosy',items:[['Ice Tea',130],['Hot Chocolate',160]]}]},
 {id:'juices',nav:'Juices & Shakes',title:'Juices &amp; Shakes',ds:'Fresh, cold and fruity',zone:'Drinks',no:'03',theme:'light',alt:'A table with milkshakes, citrus, watermelon, pineapple, a banana and a bottle of juice',
  mark:'t_orange',gi:['t_orange','milk'],strip:[['milk','left:8%;top:20px;width:62px;rotate:-8deg',.06],['bottle','left:32%;top:4px;width:52px;rotate:6deg',-.05],['glass','left:52%;top:40px;width:68px;rotate:-4deg',.08],['t_orange','right:4%;top:60px;width:96px;rotate:20deg',-.07]],
- groups:[{name:'Fresh & cold',items:[['Orange Juice',null],['A.B.C Juice',150],['Watermelon',150],['Mojito',150]]},
- {name:'Shakes',items:[['Banana Shake',120],['Blueberry Shake',160],['Strawberry Shake',160],['Pineapple Shake',160],['Peanut Shake',160],['Papaya Shake',150]]}]},
+ groups:[{name:'Fresh juices',items:[['Orange Juice',150],['A.B.C Juice',150,'apple, beetroot, carrot'],['Watermelon Juice',150],['Pineapple Juice',null],['Mix Fruit Juice',null,'watermelon, pineapple, orange'],['Mojito',150]]},
+ {name:'Shakes · dairy',items:[['Banana Shake',120],['Blueberry Shake',160,'blueberry, peanut butter, banana, milk'],['Strawberry Shake',160],['Peanut Shake',160,'peanut butter, banana, cinnamon, flax seed, milk'],['Mango Shake',null,'seasonal']]},
+ {name:'Shakes · non-dairy',items:[['Pineapple Shake',160,'pineapple, ginger, coconut, turmeric, banana'],['Papaya Shake',150]]}]},
 {id:'breakfast',nav:'Breakfast',title:'Breakfast',ds:'Slow mornings, good plates',zone:'Kitchen',no:'04',theme:'white',alt:'A table with pancakes, french toast, avocado toast, a salad, falafel and a sandwich',
  mark:'t_pancakes',gi:['t_frenchtoast','t_avotoast','t_salad'],strip:[['t_croissant','left:4%;top:30px;width:116px;rotate:-12deg',.07],['wheat','left:42%;top:0;width:70px;rotate:10deg',-.05],['t_avocado','right:6%;top:40px;width:92px;rotate:14deg',.09]],
  groups:[{name:'Sweet',items:[['Classic Pancake',160],['Nutella Pancake',200],['French Toast with Fruit',150]]},
- {name:'Savoury',items:[['Avocado Toast',200],['Falafel & Hummus',200],['Veggie Cheese Sandwich',160],['Mushroom Cheese Sandwich',150,'or grilled tomato']]},
+ {name:'Savoury',items:[['Avocado Toast',200],['Falafel & Hummus',200]]},
+ {name:'Sandwiches',items:[['Veggie Cheese Sandwich',160],['Mushroom Cheese Sandwich',150],['Grilled Tomato and Cheese Sandwich',150]]},
  {name:'Fresh',items:[['Avocado Salad',200],['Vegetable Salad',150]]}]},
 {id:'eggs',nav:'Eggs',title:'Eggs',ds:'Any way you like them',zone:'Kitchen',no:'05',theme:'white',alt:'A table with fried eggs in a pan, an omelette, scrambled eggs, mushrooms and spinach',
  mark:'t_shakshuka',gi:['egg','t_mushroom'],strip:[['chef','left:4%;top:0;width:100px',.04],['egg','left:44%;top:70px;width:46px;rotate:-14deg',-.08],['okhand','right:8%;top:20px;width:66px;rotate:8deg',.07]],
  groups:[{name:'Eggs',items:[['Sunny Side Up',120],['Scrambled Eggs',120],['Shakshuka',200]]},
- {name:'Omelettes',items:[['Veggie Cheese Omelette',140],['Mushroom Cheese Omelette',null],['Spinach Paneer Omelette',null],['Spinach Corn Cheese Omelette',null]]}]},
+ {name:'Omelettes',items:[['Veggie Cheese Omelette',140],['Mushroom Cheese Omelette',140],['Spinach Paneer Omelette',150],['Spinach Corn Cheese Omelette',150]]}]},
 {id:'oven',nav:'Pizza & Pasta',title:'Pizza &amp; Pasta',ds:'Hot from the oven',zone:'Kitchen',no:'06',theme:'dark',alt:'A table with a pizza, a bowl of pasta, tomatoes and basil',
  mark:'hat',strip:[['rollingpin','left:6%;top:80px;width:210px;rotate:-8deg',.05],['wheat','right:8%;top:4px;width:76px;rotate:16deg',-.07]],
  groups:[{name:'Pizza',items:[['Veggie Cheese Pizza',320]]},
  {name:'Pasta',items:[['Red Pasta',200],['Creamy Pasta',200],['Mix Sauce Pasta',210]]}]},
 {id:'snacks',nav:'Snacks',title:'Snacks',ds:'Fries, noodles and soup',zone:'Kitchen',no:'07',theme:'white',alt:'A table with french fries, ramen, noodle soup and potato bites',
  mark:'t_mushroom',gi:['t_falafel','t_coffeecup'],strip:[['t_sandwich','left:4%;top:30px;width:104px;rotate:-10deg',.07],['t_falafel','left:40%;top:70px;width:92px;rotate:8deg',-.06],['plant','right:0;top:0;width:110px',.04]],
- groups:[{name:'Fries & potato',items:[['French Fries',150],['French Peri-Peri',200],['Honey Chilli Potato',200]]},
+ groups:[{name:'Fries & potato',items:[['French Fries',150],['Peri Peri French Fries',200],['Honey Chilli Potato',200]]},
  {name:'Noodles & bowls',items:[['Nepali Style Wai Wai',100],['Wai Wai Chatpate',100],['Soup Wai Wai',100],['Veg. Noodle',150],['Ramen Bowl',250,'mushroom, egg, corn, bok choy, carrot']]}]}
 ];
 
@@ -247,13 +254,19 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const rupee=n=>'₹ '+n;
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const flat={};
+const flat={},VARS={};
 // Veg (green) is the default. NONVEG = contains egg (brown mark). UNMARKED = still to confirm with the cafe.
 const NONVEG=new Set(['Sunny Side Up','Scrambled Eggs','Shakshuka','Veggie Cheese Omelette','Mushroom Cheese Omelette','Spinach Paneer Omelette','Spinach Corn Cheese Omelette','French Toast with Fruit','Ramen Bowl']);
 const UNMARKED=new Set(['Classic Pancake','Nutella Pancake']);
 const vmark=n=>UNMARKED.has(n)?'':NONVEG.has(n)?'<i class="vm nv" role="img" aria-label="Contains egg"></i>':'<i class="vm" role="img" aria-label="Vegetarian"></i>';
 const dood=(dark,f)=>`assets/${dark?'w_':'d_'}${f}.webp`;
-function itemRow(it,secId){const [n,p,note]=it;const id=secId+'-'+slug(n);flat[id]={id,name:n,price:p,note:note||''};
+function itemRow(it,secId){
+ if(!Array.isArray(it)){const base=secId+'-'+slug(it.n);
+  it.v.forEach(([vn,vp])=>{const id=base+'-'+slug(vn);flat[id]={id,name:`${it.n} (${vn})`,price:vp,note:''}});
+  const sel=state.sel[base]||slug(it.v[0][0]);const cur=it.v.find(v=>slug(v[0])===sel)||it.v[0];
+  VARS[base]=it.v;
+  return `<li class="item" data-base="${base}"><div class="n">${vmark(it.n)}<span>${esc(it.n)}<span class="seg" role="group" aria-label="${esc(it.n)}: hot or iced">${it.v.map(([vn,vp])=>`<button type="button" data-var="${base}|${slug(vn)}" aria-pressed="${slug(vn)===slug(cur[0])}">${vn} ${vp}</button>`).join('')}</span></span></div><b class="pr" data-pr>${rupee(cur[1])}</b><div class="ctl" data-ctl="${base}-${slug(cur[0])}"></div></li>`}
+ const [n,p,note]=it;const id=secId+'-'+slug(n);flat[id]={id,name:n,price:p,note:note||''};
  return `<li class="item"><div class="n">${vmark(n)}<span>${esc(n)}${note?`<small>${esc(note)}</small>`:''}</span></div><b class="pr${p==null?' ask':''}">${p==null?'Ask staff':rupee(p)}</b>${p==null?'<span></span>':`<div class="ctl" data-ctl="${id}"></div>`}</li>`}
 function build(){
  let h='';
@@ -267,10 +280,10 @@ function build(){
  $('#nav').innerHTML=nv;
 }
 // ---- state ----
-let state={cart:{},table:'',name:'',note:''};
+let state={cart:{},sel:{},table:'',name:'',note:''};
 function save(){try{localStorage.setItem('daami-order-v2',JSON.stringify(state))}catch(e){}try{window.claude&&window.claude.hot&&window.claude.hot.snapshot(()=>state)}catch(e){}}
 function load(d){let s=d&&d.cart?d:null;if(!s){try{s=JSON.parse(localStorage.getItem('daami-order-v2')||'null')}catch(e){}}
- if(s&&s.cart)state=Object.assign(state,s);
+ if(s&&s.cart)state=Object.assign(state,s);if(!state.sel)state.sel={};
  const m=(location.hash.match(/^#table-?(\w+)/i)||location.search.match(/[?&]table=(\w+)/i));
  if(m)state.table=m[1];
  start()}
@@ -315,6 +328,9 @@ function closeSheet(){sheetOpen=false;$('#sheet').classList.remove('on');$('#vei
 function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
 document.addEventListener('click',e=>{
  const inc=e.target.closest('[data-inc]'),dec=e.target.closest('[data-dec]'),j=e.target.closest('[data-jump]');
+ const vb=e.target.closest('[data-var]');
+ if(vb){const [base,vid]=vb.dataset.var.split('|');state.sel[base]=vid;save();const row=vb.closest('[data-base]');const v=VARS[base].find(x=>slug(x[0])===vid);
+  row.querySelectorAll('[data-var]').forEach(b=>b.setAttribute('aria-pressed',b===vb?'true':'false'));row.querySelector('[data-pr]').textContent=rupee(v[1]);row.querySelector('.ctl').dataset.ctl=base+'-'+vid;render();return}
  if(inc){setQty(inc.dataset.inc,qty(inc.dataset.inc)+1);return}
  if(dec){setQty(dec.dataset.dec,qty(dec.dataset.dec)-1);return}
  if(j){e.preventDefault();const el=document.getElementById(j.dataset.jump);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
