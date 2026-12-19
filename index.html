@@ -227,8 +227,8 @@ const MENU=[
  {name:'Cold & cosy',items:[['Ice Tea',130],['Hot Chocolate',160]]}]},
 {id:'juices',nav:'Juices & Shakes',title:'Juices &amp; Shakes',ds:'Fresh, cold and fruity',zone:'Drinks',no:'03',theme:'light',alt:'A table with milkshakes, citrus, watermelon, pineapple, a banana and a bottle of juice',
  mark:'t_orange',gi:['t_orange','milk'],strip:[['milk','left:8%;top:20px;width:62px;rotate:-8deg',.06],['bottle','left:32%;top:4px;width:52px;rotate:6deg',-.05],['glass','left:52%;top:40px;width:68px;rotate:-4deg',.08],['t_orange','right:4%;top:60px;width:96px;rotate:20deg',-.07]],
- groups:[{name:'Fresh juices',items:[['Orange Juice',150],['A.B.C Juice',150,'apple, beetroot, carrot'],['Watermelon Juice',150],['Pineapple Juice',null],['Mix Fruit Juice',null,'watermelon, pineapple, orange'],['Mojito',150]]},
- {name:'Shakes · dairy',items:[['Banana Shake',120],['Blueberry Shake',160,'blueberry, peanut butter, banana, milk'],['Strawberry Shake',160],['Peanut Shake',160,'peanut butter, banana, cinnamon, flax seed, milk'],['Mango Shake',null,'seasonal']]},
+ groups:[{name:'Fresh juices',items:[['Orange Juice',150],['A.B.C Juice',150,'apple, beetroot, carrot'],['Watermelon Juice',150],['Pineapple Juice',150],['Mix Fruit Juice',180,'watermelon, pineapple, orange'],['Mojito',150]]},
+ {name:'Shakes · dairy',items:[['Banana Shake',120],['Blueberry Shake',160,'blueberry, peanut butter, banana, milk'],['Strawberry Shake',160],['Peanut Shake',160,'peanut butter, banana, cinnamon, flax seed, milk'],['Mango Shake',180,'seasonal']]},
  {name:'Shakes · non-dairy',items:[['Pineapple Shake',160,'pineapple, ginger, coconut, turmeric, banana'],['Papaya Shake',150]]}]},
 {id:'breakfast',nav:'Breakfast',title:'Breakfast',ds:'Slow mornings, good plates',zone:'Kitchen',no:'04',theme:'white',alt:'A table with pancakes, french toast, avocado toast, a salad, falafel and a sandwich',
  mark:'t_pancakes',gi:['t_frenchtoast','t_avotoast','t_salad'],strip:[['t_croissant','left:4%;top:30px;width:116px;rotate:-12deg',.07],['wheat','left:42%;top:0;width:70px;rotate:10deg',-.05],['t_avocado','right:6%;top:40px;width:92px;rotate:14deg',.09]],
@@ -267,7 +267,7 @@ function itemRow(it,secId){
   VARS[base]=it.v;
   return `<li class="item" data-base="${base}"><div class="n">${vmark(it.n)}<span>${esc(it.n)}<span class="seg" role="group" aria-label="${esc(it.n)}: hot or iced">${it.v.map(([vn,vp])=>`<button type="button" data-var="${base}|${slug(vn)}" aria-pressed="${slug(vn)===slug(cur[0])}">${vn} ${vp}</button>`).join('')}</span></span></div><b class="pr" data-pr>${rupee(cur[1])}</b><div class="ctl" data-ctl="${base}-${slug(cur[0])}"></div></li>`}
  const [n,p,note]=it;const id=secId+'-'+slug(n);flat[id]={id,name:n,price:p,note:note||''};
- return `<li class="item"><div class="n">${vmark(n)}<span>${esc(n)}${note?`<small>${esc(note)}</small>`:''}</span></div><b class="pr${p==null?' ask':''}">${p==null?'Ask staff':rupee(p)}</b>${p==null?'<span></span>':`<div class="ctl" data-ctl="${id}"></div>`}</li>`}
+ return `<li class="item"><div class="n">${vmark(n)}<span>${esc(n)}${note?`<small>${esc(note)}</small>`:''}</span></div><b class="pr${p==null?' ask':''}">${p==null?'':rupee(p)}</b>${p==null?'<span></span>':`<div class="ctl" data-ctl="${id}"></div>`}</li>`}
 function build(){
  let h='';
  MENU.forEach((s,i)=>{const dk=s.theme==='dark';
