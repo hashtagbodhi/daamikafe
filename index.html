@@ -45,36 +45,39 @@ img{display:block;max-width:100%}
 .pill[aria-current="true"]{color:var(--ink);font-weight:500}
 .pill[aria-current="true"]::after{transform:none}
 
-/* first screen: only the logogram */
-.hero{position:relative;min-height:100svh;background:var(--tqd);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px var(--m) 120px}
-.ring{position:relative;width:300px;height:300px;border-radius:50%;display:flex;align-items:center;justify-content:center;animation:fade 1.4s ease both}
-.orbit{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.orbit circle{fill:none;stroke:#CCE0FF}
-.orbit .dash{stroke-width:1;opacity:.45;stroke-dasharray:2 6}
-.orbit .dash2{stroke-width:1;opacity:.25}
-.sat{position:absolute;inset:0;animation:spin 24s linear infinite}
-.sat i{position:absolute;left:50%;top:-4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#CCE0FF;box-shadow:0 0 12px rgba(204,224,255,.8)}
-.sat.s2{display:none}
-.sat.s2 i{width:5px;height:5px;margin-left:-2.5px;top:15px;opacity:.7}
-.face{position:relative;display:block;width:230px;height:230px;border-radius:50%;cursor:pointer;transition:transform .2s}
-.face:active{transform:scale(.97)}
+/* first screen: Bir sky, Dhauladhar ridge, paragliders */
+.hero{position:relative;min-height:100svh;background:var(--tqd);color:#fff;overflow:hidden}
+.face{position:absolute;left:50%;top:15svh;width:110px;height:110px;margin-left:-55px;border-radius:50%;z-index:2;animation:fade 1.2s ease both;transition:transform .2s}
+.face:active{transform:scale(.96)}
 .face img{width:100%;height:100%;border-radius:50%}
 .lid{position:absolute;background:#fff;border-radius:50%;opacity:0;animation:blink 5.2s infinite}
-.lid::after{content:"";position:absolute;left:-8%;right:-8%;top:52%;height:2.2px;border-radius:2px;background:#006CE4;transform:translateY(-50%) rotate(var(--tilt,0deg))}
+.lid::after{content:"";position:absolute;left:-8%;right:-8%;top:52%;height:1.6px;border-radius:2px;background:#006CE4;transform:translateY(-50%)}
 .lid.l{left:36.2%;top:40.4%;width:4.8%;height:4.4%}
 .lid.r{left:53.2%;top:39.6%;width:4.8%;height:5%}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes breathe{50%{transform:scale(1.035);opacity:.5}}
-@keyframes bob2{50%{transform:translateY(-6px)}}
 @keyframes blink{0%,92%,100%{opacity:0}93%,95.5%{opacity:1}96.5%{opacity:0}97.5%,98.5%{opacity:1}}
-.hero h1{margin:32px 0 0;font-weight:300;font-size:28px;letter-spacing:.02em;line-height:1.15;animation:fade 1.4s .3s ease both}
-.hero .place{margin:8px 0 0;font-style:italic;font-weight:300;font-size:16px;color:#CCE0FF;animation:fade 1.4s .45s ease both}
-.chip{display:inline-flex;gap:6px;margin-top:16px;border:1px solid rgba(204,224,255,.6);color:#CCE0FF;border-radius:999px;padding:3px 12px;font-size:14px}
+.sky{position:absolute;inset:0;pointer-events:none}
+.gl{position:absolute;left:-80px;animation:glideR linear infinite}
+.gl>span{display:block;animation:bobG 6s ease-in-out infinite}
+.gl svg{display:block}
+.g1{top:39%;animation-duration:52s}
+.g2{top:31%;animation-duration:74s;animation-delay:-30s;opacity:.85}
+.g3{top:48%;animation-name:glideL;animation-duration:90s;animation-delay:-50s;opacity:.6}
+.g2>span{animation-duration:7.5s}.g3>span{animation-duration:9s}
+@keyframes glideR{from{left:-80px}to{left:100%}}
+@keyframes glideL{from{left:100%}to{left:-80px}}
+@keyframes bobG{50%{translate:0 -14px;rotate:4deg}}
+.ridge{position:absolute;left:0;right:0;bottom:150px;animation:rise 2.4s ease both}
+.ridge svg{display:block;width:100%;height:auto;aspect-ratio:390/190}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.words{position:absolute;left:var(--m);bottom:calc(40px + env(safe-area-inset-bottom));right:84px;animation:fade 1.2s .3s ease both}
+.hero h1{margin:0;font-weight:300;font-size:48px;line-height:1;letter-spacing:-.02em}
+.hero .place{margin:12px 0 0;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#CCE0FF}
+.chip{display:inline-flex;gap:6px;margin-top:12px;border:1px solid rgba(204,224,255,.6);color:#CCE0FF;border-radius:999px;padding:2px 12px;font-size:14px}
 .chip[hidden]{display:none}
-.cue{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:8px 16px}
-.cue span{width:1px;height:34px;background:#CCE0FF;transform-origin:top;animation:drip 2.4s ease-in-out infinite}
+.go{position:absolute;right:var(--m);bottom:calc(40px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.5);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:18px;transition:background .2s}
+.go:active{background:rgba(255,255,255,.15)}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.g1{left:56%}.g2{left:18%}.g3{left:74%}}
 
 /* chapters: colour sections, no pinning; table scenes only at the foot of white sections */
 .chap{position:relative;background:var(--bg);color:var(--fg);scroll-margin-top:calc(var(--barH) - 1px);padding:72px var(--m) 48px}
@@ -114,7 +117,6 @@ img{display:block;max-width:100%}
 .pill{transition:color .2s}
 .btn{transition:transform .12s,background .2s}
 .btn:active,.obar button:active,.cartb:active{transform:scale(.97)}
-.cue:hover span{background:#fff}
 
 /* footer */
 .foot{background:var(--tqd);color:#fff;padding:72px var(--m) 160px;display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -175,15 +177,39 @@ img{display:block;max-width:100%}
 </div></nav>
 
 <header class="hero" id="hero">
-  <div class="ring" aria-hidden="false">
-    <svg class="orbit" viewBox="0 0 300 300" aria-hidden="true"><circle class="dash" cx="150" cy="150" r="149" /><circle class="dash2" cx="150" cy="150" r="132" /></svg>
-    <span class="sat" aria-hidden="true"><i></i></span>
-    <a class="face" href="#coffee" data-jump="coffee" aria-label="Daami Kafe logo. Open the menu"><img src="assets/logo.svg" alt="" fetchpriority="high"><b class="lid l"></b><b class="lid r"></b></a>
+  <div class="sky" aria-hidden="true"><div class="gl g1"><span><svg width="46" height="32" viewBox="0 0 60 42" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M3 15 C13 3 47 3 57 15 C46 10 14 10 3 15 Z" fill="#fff"/>
+<path d="M15 9.6 L15.6 11.6 M23 7.6 L23.3 10 M30 7 L30 9.6 M37 7.6 L36.7 10 M45 9.6 L44.4 11.6" stroke="#003B95" stroke-width=".8"/>
+<path d="M5 15 L29 35 M15 11.5 L29.4 35 M45 11.5 L30.6 35 M55 15 L31 35" stroke="#fff" stroke-width=".55" opacity=".85"/>
+<path d="M28 35 L32 35" stroke="#fff" stroke-width="1.6"/>
+<circle cx="30" cy="38" r="2" fill="#fff"/>
+</svg></span></div><div class="gl g2"><span><svg width="28" height="20" viewBox="0 0 60 42" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M3 15 C13 3 47 3 57 15 C46 10 14 10 3 15 Z" fill="#fff"/>
+<path d="M15 9.6 L15.6 11.6 M23 7.6 L23.3 10 M30 7 L30 9.6 M37 7.6 L36.7 10 M45 9.6 L44.4 11.6" stroke="#003B95" stroke-width=".8"/>
+<path d="M5 15 L29 35 M15 11.5 L29.4 35 M45 11.5 L30.6 35 M55 15 L31 35" stroke="#fff" stroke-width=".55" opacity=".85"/>
+<path d="M28 35 L32 35" stroke="#fff" stroke-width="1.6"/>
+<circle cx="30" cy="38" r="2" fill="#fff"/>
+</svg></span></div><div class="gl g3"><span><svg width="18" height="13" viewBox="0 0 60 42" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M3 15 C13 3 47 3 57 15 C46 10 14 10 3 15 Z" fill="#fff"/>
+<path d="M15 9.6 L15.6 11.6 M23 7.6 L23.3 10 M30 7 L30 9.6 M37 7.6 L36.7 10 M45 9.6 L44.4 11.6" stroke="#003B95" stroke-width=".8"/>
+<path d="M5 15 L29 35 M15 11.5 L29.4 35 M45 11.5 L30.6 35 M55 15 L31 35" stroke="#fff" stroke-width=".55" opacity=".85"/>
+<path d="M28 35 L32 35" stroke="#fff" stroke-width="1.6"/>
+<circle cx="30" cy="38" r="2" fill="#fff"/>
+</svg></span></div></div>
+  <a class="face" href="#coffee" data-jump="coffee" aria-label="Daami Kafe logo. Open the menu"><img src="assets/logo.svg" alt="" fetchpriority="high"><b class="lid l"></b><b class="lid r"></b></a>
+  <div class="ridge"><svg width="100%" preserveAspectRatio="xMidYMax slice" viewBox="0 0 390 190" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block">
+<path d="M0 92 C30 84 54 70 76 66 C92 63 104 72 118 70 C140 66 150 40 168 36 C182 34 190 50 210 52 C236 54 256 34 280 30 C300 27 318 44 340 50 C360 56 376 58 390 56" stroke="#CCE0FF" stroke-width="1" opacity=".4"/>
+<path d="M0 128 C40 118 62 104 82 96 C98 90 110 74 122 56 C130 66 140 76 152 74 C164 72 178 52 198 30 C208 44 222 60 238 64 C252 68 262 58 274 50 C286 62 304 74 326 80 C350 86 372 92 390 96 L390 190 L0 190 Z" fill="#003B95"/>
+<path d="M0 128 C40 118 62 104 82 96 C98 90 110 74 122 56 C130 66 140 76 152 74 C164 72 178 52 198 30 C208 44 222 60 238 64 C252 68 262 58 274 50 C286 62 304 74 326 80 C350 86 372 92 390 96" stroke="#fff" stroke-width="1.3"/>
+<path d="M113 68 L117.5 63 L121 67 L125.5 62 L130 67 M187 44 L192.5 38 L197.5 44 L203 37 L209 45 M266 60 L270 55 L274 59 L278 56" stroke="#fff" stroke-width=".9" opacity=".7"/>
+<path d="M0 164 C60 148 110 156 160 146 C210 136 260 148 300 140 C340 132 370 142 390 138" stroke="#CCE0FF" stroke-width="1" opacity=".55"/>
+</svg></div>
+  <div class="words">
+    <h1>Daami Kafe</h1>
+    <p class="place">Bir · Himachal Pradesh</p>
+    <span class="chip" id="tblChip" hidden>Table <b id="tblNo"></b></span>
   </div>
-  <h1>Daami Kafe</h1>
-  <p class="place">Bir, Himachal Pradesh</p>
-  <span class="chip" id="tblChip" hidden>Table <b id="tblNo"></b></span>
-  <a class="cue" href="#coffee" data-jump="coffee">Menu<span aria-hidden="true"></span></a>
+  <a class="go" href="#coffee" data-jump="coffee" aria-label="Open the menu">↓</a>
 </header>
 
 <main id="sections"></main>
