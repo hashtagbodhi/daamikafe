@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daami Kafe menu</title>
+<meta name="claude:search" content="Mobile menu for Daami Kafe, a cafe in Bir, Himachal Pradesh. Scroll through coffee, chai and tea, juices and shakes, breakfast, eggs, pizza, pasta and snacks while a hand-drawn table scene for each drawn at the foot of each white section, add dishes to an order and send it to the cafe on WhatsApp. Opened by scanning the QR code on a table. Also called a QR menu or digital menu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preload" as="image" href="assets/mascot.webp">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Poppins:wght@600&display=swap" rel="stylesheet">
+<style>
+/* Phone grid: 20px margins, 8px rhythm. Each chapter pins its table scene at the top while its menu scrolls underneath.
+   Chapters alternate white / light blue / deep blue, mostly white. */
+:root{--ink:#262626;--tq:#4191EC;--tqd:#2C74CC;--lt:#DCEBFC;--serif:'Fraunces',Georgia,serif;--m:20px;--barH:102px;--sh:min(27svh,220px);color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.35;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+.app{max-width:560px;margin:0 auto;position:relative;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}.lid{display:none}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* colour themes */
+.white{--bg:#fff;--fg:var(--ink);--mute:#6b6b66;--hair:rgba(38,38,38,.13);--acc:var(--tqd);--rule:var(--ink)}
+.light{--bg:var(--lt);--fg:var(--ink);--mute:#4a5a6e;--hair:rgba(44,116,204,.22);--acc:var(--tqd);--rule:var(--tqd)}
+.dark{--bg:var(--tqd);--fg:#fff;--mute:rgba(255,255,255,.78);--hair:rgba(255,255,255,.24);--acc:#CFE3FB;--rule:#CFE3FB}
+
+/* top bar (appears after the first screen) */
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(38,38,38,.12);transform:translateY(-102%);transition:transform .3s ease}
+.bar.on{transform:none}
+.bar .in{max-width:560px;margin:0 auto}
+.bar .r1{height:56px;display:flex;align-items:center;gap:10px;padding:0 var(--m)}
+.bar .logo{width:32px;height:32px}
+.bar .nm{flex:1;font-size:20px;font-weight:500;letter-spacing:-.01em}
+.bar .nm small{font-size:14px;font-style:italic;font-weight:400;color:var(--tqd);margin-left:6px}
+.cartb{display:flex;align-items:center;gap:8px;height:38px;padding:0 6px 0 16px;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;font-weight:500}
+.cartb i{font-style:normal;min-width:26px;height:26px;border-radius:999px;background:var(--tq);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;padding:0 6px}
+.nav{display:flex;align-items:center;gap:22px;overflow-x:auto;padding:0 var(--m);height:46px;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.pill{flex:none;height:46px;font-size:16px;color:#6b6b66;position:relative;white-space:nowrap}
+.pill::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:var(--tq);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.pill[aria-current="true"]{color:var(--ink);font-weight:500}
+.pill[aria-current="true"]::after{transform:none}
+
+/* first screen: only the logogram */
+.hero{position:relative;min-height:100svh;background:var(--tqd);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px var(--m) 120px}
+.ring{position:relative;width:300px;height:300px;border-radius:50%;display:flex;align-items:center;justify-content:center;animation:fade 1.4s ease both}
+.orbit{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:spin 90s linear infinite}
+.orbit circle{fill:none;stroke:#CFE3FB}
+.orbit .dash{stroke-width:1;opacity:.45;stroke-dasharray:2 6}
+.orbit .dash2{stroke-width:1;opacity:.25;animation:breathe 6s ease-in-out infinite;transform-origin:150px 150px}
+.sat{position:absolute;inset:0;animation:spin 24s linear infinite}
+.sat i{position:absolute;left:50%;top:-4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#CFE3FB;box-shadow:0 0 12px rgba(207,227,251,.8)}
+.sat.s2{animation-duration:38s;animation-direction:reverse}
+.sat.s2 i{width:5px;height:5px;margin-left:-2.5px;top:15px;opacity:.7}
+.face{position:relative;width:230px;height:230px;animation:bob2 7s ease-in-out infinite}
+.face img{width:100%;height:100%;border-radius:50%}
+.lid{position:absolute;background:#fff;border-radius:50%;opacity:0;animation:blink 5.2s infinite}
+.lid::after{content:"";position:absolute;left:-8%;right:-8%;top:52%;height:2.2px;border-radius:2px;background:#2C74CC;transform:translateY(-50%) rotate(var(--tilt,0deg))}
+.lid.l{left:36.2%;top:40.4%;width:4.8%;height:4.4%}
+.lid.r{left:53.2%;top:39.6%;width:4.8%;height:5%}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes breathe{50%{transform:scale(1.035);opacity:.5}}
+@keyframes bob2{50%{transform:translateY(-6px)}}
+@keyframes blink{0%,92%,100%{opacity:0}93%,95.5%{opacity:1}96.5%{opacity:0}97.5%,98.5%{opacity:1}}
+.hero h1{margin:34px 0 0;font-weight:300;font-size:30px;letter-spacing:.02em;line-height:1.1;animation:fade 1.4s .3s ease both}
+.hero .place{margin:10px 0 0;font-style:italic;font-weight:300;font-size:17px;color:#CFE3FB;animation:fade 1.4s .45s ease both}
+.chip{display:inline-flex;gap:6px;margin-top:16px;border:1px solid rgba(207,227,251,.6);color:#CFE3FB;border-radius:999px;padding:3px 12px;font-size:14px}
+.chip[hidden]{display:none}
+.cue{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:#CFE3FB;text-decoration:none;font-size:11px;letter-spacing:.22em;text-transform:uppercase;padding:8px 16px}
+.cue span{width:1px;height:34px;background:#CFE3FB;transform-origin:top;animation:drip 2.4s ease-in-out infinite}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* chapters: colour sections, no pinning; table scenes only at the foot of white sections */
+.chap{position:relative;background:var(--bg);color:var(--fg);scroll-margin-top:calc(var(--barH) - 1px);padding:72px var(--m) 56px}
+.ey{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);display:flex;gap:12px;align-items:center}
+.ey::after{content:"";flex:1;height:1px;background:var(--hair)}
+.chap h2{margin:18px 0 0;font-weight:300;font-size:clamp(44px,13vw,56px);line-height:1;letter-spacing:-.03em;max-width:72%}
+.ds{margin:12px 0 0;font-size:17px;font-style:italic;color:var(--mute);max-width:72%}
+.mark{position:absolute;right:var(--m);top:96px;width:88px;rotate:8deg}
+.grp{margin:40px 0 0;display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+.grp::after{content:"";flex:1;height:1px;background:var(--rule);opacity:.6}
+.items{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:1fr auto auto;align-items:center;column-gap:14px;padding:12px 0;min-height:56px;border-bottom:1px solid var(--hair)}
+.item .n{font-size:18px;line-height:1.2;min-width:0}
+.item .n small{display:block;margin-top:3px;font-size:13px;font-style:italic;color:var(--mute)}
+.item .pr{font-weight:500;font-size:16px;color:var(--acc);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;text-align:right}
+.item .pr.ask{font-weight:400;font-style:italic;color:var(--mute);font-size:14px}
+.ctl{display:flex;align-items:center;justify-content:center;height:40px;min-width:40px;border:1.5px solid var(--acc);color:var(--acc);border-radius:999px}
+.ctl button{width:38px;height:37px;border-radius:50%;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center}
+.ctl span{min-width:22px;text-align:center;font-weight:500;font-size:16px;font-variant-numeric:tabular-nums}
+.ctl.has{background:var(--acc);color:var(--bg)}
+.scene{margin:40px calc(var(--m)*-1) -56px;width:calc(100% + var(--m)*2);max-width:none}
+
+/* micro-interactions */
+.mark{animation:sway 6s ease-in-out infinite}
+@keyframes sway{50%{rotate:2deg;translate:0 -4px}}
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.ctl button{transition:transform .12s}
+.ctl button:active{transform:scale(.86)}
+.ctl.bump{animation:bump .32s cubic-bezier(.3,1.6,.5,1)}
+.cartb i.bump,.obar i.bump{animation:bump .32s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{40%{transform:scale(1.14)}}
+.pill{transition:color .2s}
+.btn{transition:transform .12s,background .2s}
+.btn:active,.obar button:active,.cartb:active{transform:scale(.97)}
+.cue:hover span{background:#fff}
+
+/* footer */
+.foot{background:var(--tqd);color:#fff;padding:72px var(--m) 160px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.foot .mini{width:64px;height:64px;border-radius:50%;box-shadow:0 0 0 8px rgba(207,227,251,.15)}
+.foot h2{margin:28px 0 0;font-weight:300;font-size:clamp(32px,9.6vw,44px);line-height:1.1;letter-spacing:-.02em;max-width:320px}
+.foot h2 em{color:#CFE3FB;white-space:nowrap}
+.foot p{margin:12px 0 0;font-size:16px;font-style:italic;font-weight:300;color:#CFE3FB}
+.ig{margin-top:32px;display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;background:#fff;color:var(--tqd);text-decoration:none;font-family:'Poppins',sans-serif;font-weight:600;font-size:16px;transition:transform .15s,box-shadow .2s}
+.ig:hover{box-shadow:0 0 0 6px rgba(207,227,251,.25)}
+.ig:active{transform:scale(.97)}
+.ig svg{width:20px;height:20px}
+.foot .small{margin-top:20px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#CFE3FB}
+
+/* order bar + sheet */
+.obar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;padding:0 16px calc(16px + env(safe-area-inset-bottom));pointer-events:none;transform:translateY(140%);transition:transform .3s cubic-bezier(.2,.9,.3,1)}
+.obar.on{transform:none}
+.obar button{pointer-events:auto;width:100%;max-width:528px;height:58px;background:var(--ink);color:#fff;border-radius:999px;padding:0 10px 0 22px;display:flex;justify-content:space-between;align-items:center;font-size:17px;font-weight:500;box-shadow:0 10px 30px rgba(38,38,38,.3)}
+.obar .l{display:flex;gap:12px;align-items:center}
+.obar i{font-style:normal;min-width:36px;height:36px;border-radius:999px;background:var(--tq);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;padding:0 8px}
+.obar .t{padding-right:12px;font-variant-numeric:tabular-nums}
+.veil{position:fixed;inset:0;background:rgba(38,38,38,.5);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.veil.on{opacity:1;pointer-events:auto}
+.sheet{--bg:#fff;--acc:var(--tqd);--mute:#6b6b66;--hair:rgba(38,38,38,.13);position:fixed;left:0;right:0;bottom:0;z-index:50;max-height:92%;display:flex;flex-direction:column;margin:0 auto;max-width:560px;background:#fff;border-radius:24px 24px 0 0;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.9,.3,1);visibility:hidden}
+.sheet.on{transform:none;visibility:visible}
+.sheet .hd{display:flex;align-items:center;justify-content:space-between;padding:20px var(--m) 8px}
+.sheet h2{margin:0;font-size:34px;font-weight:300;letter-spacing:-.02em}
+.sheet .x{width:40px;height:40px;border:1.5px solid var(--ink);border-radius:50%;font-size:18px}
+.sheet .bd{overflow-y:auto;padding:0 var(--m) 8px;overscroll-behavior:contain}
+.ln{display:grid;grid-template-columns:1fr auto 70px;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--hair)}
+.ln .t small{display:block;font-size:13px;font-style:italic;color:var(--mute)}
+.ln .p{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.fld{display:block;margin-top:16px}
+.fld span{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--tqd);margin-bottom:6px}
+.fld input,.fld textarea{width:100%;font:inherit;font-size:17px;color:var(--ink);border:1.5px solid var(--ink);border-radius:14px;padding:11px 14px;background:#fff}
+.fld textarea{min-height:68px;resize:vertical}
+.fld input::placeholder,.fld textarea::placeholder{color:#6b6b66;opacity:.8}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font-weight:500;font-size:26px;padding:20px 0 6px}
+.tot small{display:block;font-weight:400;font-size:13px;font-style:italic;color:#6b6b66}
+.sheet .ft{padding:12px var(--m) calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--hair)}
+.btn{display:block;text-align:center;text-decoration:none;border:1.5px solid var(--tqd);border-radius:999px;padding:14px;font-weight:500;font-size:17px;background:var(--tqd);color:#fff}
+.btn.alt{background:none;color:var(--tqd)}
+.empty{text-align:center;padding:36px 0;font-size:22px;font-weight:300}
+.note{font-size:13px;margin:2px 0 0;text-align:center;color:#6b6b66}
+.toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-160%);background:var(--ink);color:#fff;border-radius:999px;padding:10px 20px;z-index:60;font-weight:500;transition:transform .25s}
+.toast.on{transform:translate(-50%,0)}
+
+@media (min-width:900px){ .bar .in{max-width:560px} }
+</style>
+</head>
+<body>
+<div class="app" id="top">
+
+<nav class="bar" id="bar" aria-label="Menu"><div class="in">
+  <div class="r1"><img class="logo" src="assets/mascot.webp" alt=""><span class="nm">Daami Kafe<small id="barTbl"></small></span><button class="cartb" id="cartTop" type="button">Order <i id="cartCount">0</i></button></div>
+  <div class="nav" id="nav"></div>
+</div></nav>
+
+<header class="hero" id="hero">
+  <div class="ring" aria-hidden="false">
+    <svg class="orbit" viewBox="0 0 300 300" aria-hidden="true"><circle class="dash" cx="150" cy="150" r="149" /><circle class="dash2" cx="150" cy="150" r="132" /></svg>
+    <span class="sat" aria-hidden="true"><i></i></span>
+    <span class="sat s2" aria-hidden="true"><i></i></span>
+    <div class="face"><img src="assets/mascot.webp" alt="Daami Kafe logogram" fetchpriority="high"><b class="lid l"></b><b class="lid r"></b></div>
+  </div>
+  <h1>Daami Kafe</h1>
+  <p class="place">Bir, Himachal Pradesh</p>
+  <span class="chip" id="tblChip" hidden>Table <b id="tblNo"></b></span>
+  <a class="cue" href="#coffee" data-jump="coffee">Menu<span aria-hidden="true"></span></a>
+</header>
+
+<main id="sections"></main>
+
+<footer class="foot">
+  <img class="mini" src="assets/mascot.webp" alt="">
+  <h2>Thank you for eating at <em>Daami Kafe</em></h2>
+  <p>See you again soon</p>
+  <a class="ig" href="https://www.instagram.com/daami_kafe/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@Daami_Kafe</a>
+  <div class="small">Bir, Himachal Pradesh</div>
+</footer>
+</div>
+
+<div class="obar" id="obar"><button type="button" id="obarBtn"><span class="l"><i id="obarCount">0</i> View your order</span><span class="t" id="obarTotal"></span></button></div>
+<div class="veil" id="veil"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+  <div class="hd"><h2 id="shTitle">Your order</h2><button class="x" id="shClose" type="button" aria-label="Close order">✕</button></div>
+  <div class="bd" id="shBody"></div>
+  <div class="ft" id="shFoot"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+// ---- The cafe's WhatsApp number: country code, no + and no spaces. ----
+const CONFIG={whatsapp:'918800149989',cafe:'Daami Kafe'};
+
+// Menu: Drinks 01-03, Kitchen 04-07. theme = white | light | dark.
+// mark = doodle beside the title; strip = doodles scattered after the menu [file, css, drift]; gi = small doodle per group.
+const MENU=[
+{id:'coffee',nav:'Coffee',title:'Coffee',ds:'Classic, cold and a little special',zone:'Drinks',no:'01',theme:'white',alt:'A table with a moka pot, a hand grinder, coffee cups, beans and an iced coffee',
+ mark:'moka',gi:['t_coffeecup','latte_glass','cup'],
+ strip:[['bean1','left:6%;top:30px;width:30px;rotate:-20deg',.10],['bean3','left:22%;top:96px;width:24px;rotate:40deg',-.06],['grinder','left:38%;top:14px;width:118px;rotate:-6deg',.05],['bean5','right:10%;top:40px;width:26px;rotate:80deg',-.08],['bean1','right:4%;top:120px;width:20px;rotate:10deg',.12]],
+ groups:[{name:'Classics',items:[['Espresso',80],['Americano',90],['Cappuccino',130],['Latte',120],['Cortado',140],['Mocha',140]]},
+ {name:'Iced & flavoured',items:[['Ice Americano',140],['Ice Latte',150],['Cold Coffee',150],['Caramel Coffee',150],['Hazelnut Coffee',160],['Vanilla Coffee',140],['Tiramisu Coffee',160]]},
+ {name:'Something special',items:[['Affogato',150],['Irish Coffee',160]]}]},
+{id:'tea',nav:'Chai & Tea',title:'Chai &amp; Tea',ds:'A cup for every mood',zone:'Drinks',no:'02',theme:'dark',alt:'A table with a teapot, chai glasses on a tray, iced tea, a tea cup and a bun',
+ mark:'pour',strip:[['cup','left:4%;top:40px;width:130px;rotate:-6deg',.06],['latte_glass','right:12%;top:6px;width:96px;rotate:8deg',-.06],['bean3','left:52%;top:120px;width:22px;rotate:20deg',.1]],
+ groups:[{name:'Chai',items:[['Chai',40],['Masala Chai',50],['Chai + Bun Maska',90]]},
+ {name:'Tea',items:[['Black Tea',30],['Kahwa Tea',90],['Blue Pea Tea',70],['Blueberry Tea',70],['Pumpkin Spice',70],['G.L.H',70]]},
+ {name:'Cold & cosy',items:[['Ice Tea',130],['Hot Chocolate',160]]}]},
+{id:'juices',nav:'Juices & Shakes',title:'Juices &amp; Shakes',ds:'Fresh, cold and fruity',zone:'Drinks',no:'03',theme:'light',alt:'A table with milkshakes, citrus, watermelon, pineapple, a banana and a bottle of juice',
+ mark:'t_orange',gi:['t_orange','milk'],strip:[['milk','left:8%;top:20px;width:62px;rotate:-8deg',.06],['bottle','left:32%;top:4px;width:52px;rotate:6deg',-.05],['glass','left:52%;top:40px;width:68px;rotate:-4deg',.08],['t_orange','right:4%;top:60px;width:96px;rotate:20deg',-.07]],
+ groups:[{name:'Fresh & cold',items:[['Orange Juice',null],['A.B.C Juice',150],['Watermelon',150],['Mojito',150]]},
+ {name:'Shakes',items:[['Banana Shake',120],['Blueberry Shake',160],['Strawberry Shake',160],['Pineapple Shake',160],['Peanut Shake',160],['Papaya Shake',150]]}]},
+{id:'breakfast',nav:'Breakfast',title:'Breakfast',ds:'Slow mornings, good plates',zone:'Kitchen',no:'04',theme:'white',alt:'A table with pancakes, french toast, avocado toast, a salad, falafel and a sandwich',
+ mark:'t_pancakes',gi:['t_frenchtoast','t_avotoast','t_salad'],strip:[['t_croissant','left:4%;top:30px;width:116px;rotate:-12deg',.07],['wheat','left:42%;top:0;width:70px;rotate:10deg',-.05],['t_avocado','right:6%;top:40px;width:92px;rotate:14deg',.09]],
+ groups:[{name:'Sweet',items:[['Classic Pancake',160],['Nutella Pancake',200],['French Toast with Fruit',150]]},
+ {name:'Savoury',items:[['Avocado Toast',200],['Falafel & Hummus',200],['Veggie Cheese Sandwich',160],['Mushroom Cheese Sandwich',150,'or grilled tomato']]},
+ {name:'Fresh',items:[['Avocado Salad',200],['Vegetable Salad',150]]}]},
+{id:'eggs',nav:'Eggs',title:'Eggs',ds:'Any way you like them',zone:'Kitchen',no:'05',theme:'white',alt:'A table with fried eggs in a pan, an omelette, scrambled eggs, mushrooms and spinach',
+ mark:'t_shakshuka',gi:['egg','t_mushroom'],strip:[['chef','left:4%;top:0;width:100px',.04],['egg','left:44%;top:70px;width:46px;rotate:-14deg',-.08],['okhand','right:8%;top:20px;width:66px;rotate:8deg',.07]],
+ groups:[{name:'Eggs',items:[['Sunny Side Up',120],['Scrambled Eggs',120],['Shakshuka',200]]},
+ {name:'Omelettes',items:[['Veggie Cheese Omelette',140],['Mushroom Cheese Omelette',null],['Spinach Paneer Omelette',null],['Spinach Corn Cheese Omelette',null]]}]},
+{id:'oven',nav:'Pizza & Pasta',title:'Pizza &amp; Pasta',ds:'Hot from the oven',zone:'Kitchen',no:'06',theme:'dark',alt:'A table with a pizza, a bowl of pasta, tomatoes and basil',
+ mark:'hat',strip:[['rollingpin','left:6%;top:80px;width:210px;rotate:-8deg',.05],['wheat','right:8%;top:4px;width:76px;rotate:16deg',-.07]],
+ groups:[{name:'Pizza',items:[['Veggie Cheese Pizza',320]]},
+ {name:'Pasta',items:[['Red Pasta',200],['Creamy Pasta',200],['Mix Sauce Pasta',210]]}]},
+{id:'snacks',nav:'Snacks',title:'Snacks',ds:'Fries, noodles and soup',zone:'Kitchen',no:'07',theme:'white',alt:'A table with french fries, ramen, noodle soup and potato bites',
+ mark:'t_mushroom',gi:['t_falafel','t_coffeecup'],strip:[['t_sandwich','left:4%;top:30px;width:104px;rotate:-10deg',.07],['t_falafel','left:40%;top:70px;width:92px;rotate:8deg',-.06],['plant','right:0;top:0;width:110px',.04]],
+ groups:[{name:'Fries & potato',items:[['French Fries',150],['French Peri-Peri',200],['Honey Chilli Potato',200]]},
+ {name:'Noodles & bowls',items:[['Nepali Style Wai Wai',100],['Wai Wai Chatpate',100],['Soup Wai Wai',100],['Veg. Noodle',150],['Ramen Bowl',250,'mushroom, egg, corn, bok choy, carrot']]}]}
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const rupee=n=>'₹ '+n;
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const flat={};
+const dood=(dark,f)=>`assets/${dark?'w_':'d_'}${f}.webp`;
+function itemRow(it,secId){const [n,p,note]=it;const id=secId+'-'+slug(n);flat[id]={id,name:n,price:p,note:note||''};
+ return `<li class="item rv"><div class="n">${esc(n)}${note?`<small>${esc(note)}</small>`:''}</div><b class="pr${p==null?' ask':''}">${p==null?'on request':rupee(p)}</b><div class="ctl" data-ctl="${id}"></div></li>`}
+function build(){
+ let h='';
+ MENU.forEach((s,i)=>{const dk=s.theme==='dark';
+  h+=`<section class="chap ${s.theme}" id="${s.id}" data-sec><div class="ey rv">${s.zone} · ${s.no}</div><h2 class="rv">${s.title}</h2><p class="ds rv">${s.ds}</p><img class="mark" src="${dood(dk,s.mark)}" alt="">`;
+  s.groups.forEach(g=>{h+=`<h3 class="grp rv">${g.name}</h3><ul class="items">${g.items.map(it=>itemRow(it,s.id)).join('')}</ul>`});
+  if(s.theme==='white')h+=`<img class="scene rv" src="assets/${s.id}.webp" alt="${esc(s.alt)}" decoding="async">`;
+  h+=`</section>`});
+ $('#sections').innerHTML=h;
+ let nv='';MENU.forEach(s=>{nv+=`<button class="pill" type="button" data-jump="${s.id}">${esc(s.nav)}</button>`});
+ $('#nav').innerHTML=nv;
+}
+// ---- state ----
+let state={cart:{},table:'',name:'',note:''};
+function save(){try{localStorage.setItem('daami-order-v2',JSON.stringify(state))}catch(e){}try{window.claude&&window.claude.hot&&window.claude.hot.snapshot(()=>state)}catch(e){}}
+function load(d){let s=d&&d.cart?d:null;if(!s){try{s=JSON.parse(localStorage.getItem('daami-order-v2')||'null')}catch(e){}}
+ if(s&&s.cart)state=Object.assign(state,s);
+ const m=(location.hash.match(/^#table-?(\w+)/i)||location.search.match(/[?&]table=(\w+)/i));
+ if(m)state.table=m[1];
+ start()}
+function qty(id){return state.cart[id]||0}
+function setQty(id,q){if(q<=0)delete state.cart[id];else state.cart[id]=Math.min(q,20);save();render();bump(id)}
+function bump(id){document.querySelectorAll(`[data-ctl="${id}"]`).forEach(e=>{e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')});['#cartCount','#obarCount'].forEach(q=>{const e=$(q);if(e){e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}})}
+function totals(){let n=0,sum=0,tbc=0;for(const id in state.cart){const it=flat[id];if(!it){delete state.cart[id];continue}const q=state.cart[id];n+=q;if(it.price==null)tbc+=q;else sum+=q*it.price}return{n,sum,tbc}}
+function ctlHtml(id){const q=qty(id);const nm=flat[id].name;return q?`<button type="button" data-dec="${id}" aria-label="Remove one ${esc(nm)}">−</button><span aria-live="polite">${q}</span><button type="button" data-inc="${id}" aria-label="Add one more ${esc(nm)}">+</button>`:`<button type="button" data-inc="${id}" aria-label="Add ${esc(nm)}">+</button>`}
+function paintCtl(root){root.querySelectorAll('[data-ctl]').forEach(e=>{e.innerHTML=ctlHtml(e.dataset.ctl);e.classList.toggle('has',qty(e.dataset.ctl)>0)})}
+function render(){
+ const t=totals();
+ paintCtl(document);
+ $('#cartCount').textContent=t.n;$('#obarCount').textContent=t.n;
+ $('#obarTotal').textContent=t.sum?rupee(t.sum)+(t.tbc?' +':''):(t.n?'price to confirm':'');
+ $('#obar').classList.toggle('on',t.n>0&&!sheetOpen);
+ $('#tblChip').hidden=!state.table;$('#tblNo').textContent=state.table;
+ $('#barTbl').textContent=state.table?'Table '+state.table:'';
+ if(sheetOpen)renderSheet();
+}
+// ---- order sheet ----
+let sheetOpen=false;
+function orderText(){const t=totals();const L=[`${CONFIG.cafe} order${state.table?' - Table '+state.table:''}`];if(state.name)L.push('Name: '+state.name);L.push('');
+ for(const id in state.cart){const it=flat[id];if(!it)continue;const q=state.cart[id];L.push(`${q} x ${it.name}${it.note?' ('+it.note+')':''} - ${it.price==null?'price to confirm':rupee(q*it.price)}`)}
+ L.push('');L.push('Total: '+rupee(t.sum)+(t.tbc?` (+ ${t.tbc} item${t.tbc>1?'s':''} to be priced)`:''));if(state.note)L.push('Note: '+state.note);return L.join('\n')}
+function waLink(){const base=CONFIG.whatsapp?`https://wa.me/${CONFIG.whatsapp}`:'https://wa.me/';return base+'?text='+encodeURIComponent(orderText())}
+function renderSheet(){
+ const t=totals();const body=$('#shBody'),foot=$('#shFoot');
+ const keep=document.activeElement&&document.activeElement.id;
+ if(!t.n){body.innerHTML=`<div class="empty">Nothing here yet<div class="note">Tap + beside a dish to add it.</div></div>`;foot.innerHTML=`<button class="btn" type="button" id="keep">Back to the menu</button>`;return}
+ let h='';for(const id in state.cart){const it=flat[id];if(!it)continue;const q=state.cart[id];h+=`<div class="ln"><div class="t">${esc(it.name)}${it.note?`<small>${esc(it.note)}</small>`:''}</div><div class="ctl" data-ctl="${id}"></div><div class="p">${it.price==null?'ask':rupee(q*it.price)}</div></div>`}
+ h+=`<label class="fld"><span>Table number</span><input id="fTbl" inputmode="numeric" autocomplete="off" placeholder="e.g. 7" value="${esc(state.table)}"></label>`;
+ h+=`<label class="fld"><span>Your name</span><input id="fName" autocomplete="given-name" placeholder="so we can call you" value="${esc(state.name)}"></label>`;
+ h+=`<label class="fld"><span>Anything we should know?</span><textarea id="fNote" placeholder="less sugar, no onion…">${esc(state.note)}</textarea></label>`;
+ h+=`<div class="tot"><span>Total${t.tbc?`<small>${t.tbc} item${t.tbc>1?'s':''} still to be priced</small>`:''}</span><span>${rupee(t.sum)}</span></div>`;
+ body.innerHTML=h;
+ foot.innerHTML=`<a class="btn" id="wa" href="${waLink()}" target="_blank" rel="noopener">Send order on WhatsApp</a><button class="btn alt" type="button" id="copy">Copy order</button><p class="note">Your order opens in WhatsApp for you to send to the cafe. Pay at the counter.</p>`;
+ paintCtl(body);
+ if(keep){const e=document.getElementById(keep);if(e&&e.setSelectionRange){e.focus()}}
+}
+function openSheet(){sheetOpen=true;$('#sheet').classList.add('on');$('#veil').classList.add('on');document.body.style.overflow='hidden';render();$('#shClose').focus()}
+function closeSheet(){sheetOpen=false;$('#sheet').classList.remove('on');$('#veil').classList.remove('on');document.body.style.overflow='';render()}
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
+document.addEventListener('click',e=>{
+ const inc=e.target.closest('[data-inc]'),dec=e.target.closest('[data-dec]'),j=e.target.closest('[data-jump]');
+ if(inc){setQty(inc.dataset.inc,qty(inc.dataset.inc)+1);return}
+ if(dec){setQty(dec.dataset.dec,qty(dec.dataset.dec)-1);return}
+ if(j){e.preventDefault();const el=document.getElementById(j.dataset.jump);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(e.target.closest('#cartTop')||e.target.closest('#obarBtn'))return openSheet();
+ if(e.target.closest('#shClose')||e.target.id==='veil'||e.target.id==='keep')return closeSheet();
+ if(e.target.id==='copy'){const tx=orderText();try{navigator.clipboard.writeText(tx).then(()=>toast('Order copied'),()=>toast('Could not copy'))}catch(x){toast('Could not copy')}}
+});
+document.addEventListener('input',e=>{const m={fTbl:'table',fName:'name',fNote:'note'}[e.target.id];if(!m)return;state[m]=e.target.value.trim()===''?'':e.target.value;save();
+ const a=$('#wa');if(a)a.href=waLink();$('#tblChip').hidden=!state.table;$('#tblNo').textContent=state.table;$('#barTbl').textContent=state.table?'Table '+state.table:''});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheetOpen)closeSheet()});
+
+// ---- bar reveal, scrollspy and the gentle drift of the doodles ----
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+function frame(){
+ const bar=$('#bar');const hero=$('#hero');bar.classList.toggle('on',hero.getBoundingClientRect().bottom<80);
+ const line=bar.getBoundingClientRect().height+40;let cur=null;
+ document.querySelectorAll('[data-sec]').forEach(s=>{if(s.getBoundingClientRect().top<=line)cur=s.id});
+ document.querySelectorAll('.pill').forEach(p=>{const on=p.dataset.jump===cur;p.setAttribute('aria-current',on?'true':'false');if(on&&frame.last!==cur){const box=$('#nav');box.scrollTo({left:p.offsetLeft-box.clientWidth/2+p.offsetWidth/2,behavior:'smooth'})}});frame.last=cur;
+}
+let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{frame();tick=false})}},{passive:true});addEventListener('resize',frame);
+function reveal(){const els=[...document.querySelectorAll('.rv')];if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+ const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))}
+function start(){document.documentElement.classList.add('js');build();render();reveal();frame()}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.ready)hot.ready(d=>load(d));else load((hot&&hot.data)||null);
+</script>
+</body>
+</html>
